@@ -28,7 +28,7 @@ export default async function Evenement({ params }: PageProps<"/evenements/[slug
           <Link href="/evenements" className="etiquette text-nuit-clair no-underline hover:text-jaune">
             ← Tout l&apos;agenda
           </Link>
-          <h1 className="affiche text-[3rem] sm:text-[4.5rem] mt-5">{e.titre}</h1>
+          <h1 className="affiche text-[clamp(2.4rem,14.5vw,3rem)] sm:text-[4.5rem] mt-5">{e.titre}</h1>
           {e.dateProvisoire && (
             <p className="etiquette inline-block bg-rouge text-papier px-2 py-1 mt-5 -rotate-2">Date à confirmer</p>
           )}

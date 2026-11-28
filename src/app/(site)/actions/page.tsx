@@ -15,8 +15,8 @@ export default async function Actions() {
       <div className="conteneur py-14">
         <div className="grid gap-12">
           {actions.map((a) => (
-            <section key={a.titre} className="grid gap-4 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-10 border-t-4 border-nuit pt-6">
-              <h2 className="affiche text-[2.2rem] sm:text-[2.6rem]">{a.titre}</h2>
+            <section key={a.titre} className="grid gap-4 md:grid-cols-[minmax(0,23rem)_1fr] md:gap-10 border-t-4 border-nuit pt-6">
+              <h2 className="affiche text-[clamp(1.7rem,10vw,2.2rem)] sm:text-[2.6rem]">{a.titre}</h2>
               <div className="lecture space-y-3 text-[1.05rem]">
                 {paragraphes(a.texte).map((p, i) => (
                   <p key={i}>{p}</p>

@@ -39,7 +39,7 @@ export function EvenementCarte({ slug, titre, date, dateProvisoire, heure, lieu,
         {dateProvisoire && (
           <p className="etiquette inline-block bg-rouge text-papier px-2 py-1 mb-3 -rotate-2">Date à confirmer</p>
         )}
-        <h3 className="affiche text-[1.9rem] sm:text-[2.4rem]">
+        <h3 className="affiche text-[clamp(1.4rem,7.8vw,1.9rem)] sm:text-[2.4rem]">
           <Link href={`/evenements/${slug}`} className="text-nuit no-underline hover:underline decoration-4">
             {titre}
           </Link>

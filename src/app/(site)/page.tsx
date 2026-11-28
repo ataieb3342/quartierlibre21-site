@@ -21,7 +21,7 @@ export default async function Accueil() {
       <section className="bg-nuit text-papier trame">
         <div className="conteneur pt-14 pb-16 sm:pt-20 sm:pb-24">
           <p className="etiquette text-jaune mb-5">Association · Chenôve · Côte-d&apos;Or</p>
-          <h1 className="affiche text-[3.6rem] sm:text-[6.5rem] max-w-4xl">
+          <h1 className="affiche text-[clamp(2.5rem,16vw,3.6rem)] sm:text-[6.5rem] max-w-4xl">
             <Surligne texte={accueil.accroche} />
           </h1>
           <div className="lecture mt-7 space-y-3 text-lg text-nuit-clair">
@@ -66,7 +66,7 @@ export default async function Accueil() {
           <h2 id="missions" className="affiche text-[2.4rem] sm:text-[3rem] mb-8">
             Ce qu&apos;on fait
           </h2>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2">
             {accueil.missions.map((m, i) => (
               <li key={m.titre} className={`p-6 sm:p-8 ${STYLES_MISSION[i % STYLES_MISSION.length]}`}>
                 <h3 className="affiche text-[2rem] sm:text-[2.4rem]">{m.titre}</h3>

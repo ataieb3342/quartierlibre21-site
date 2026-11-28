@@ -73,6 +73,8 @@ a {
   line-height: 0.95;
   letter-spacing: -0.005em;
   text-wrap: balance;
+  /* Garde-fou : ces titres sont éditables, un mot trop long passe à la ligne au lieu de déborder. */
+  overflow-wrap: anywhere;
 }
 
 .etiquette {
