@@ -50,7 +50,10 @@ export default config({
       label: "Accueil",
       path: "content/accueil",
       schema: {
-        accroche: fields.text({ label: "Accroche (grand titre)" }),
+        accroche: fields.text({
+          label: "Accroche (grand titre)",
+          description: "Entoure un mot d'astérisques pour le surligner en jaune, ex. : Agir *ensemble*, à Chenôve.",
+        }),
         intro: fields.text({ label: "Texte d'introduction", multiline: true }),
         missions: fields.array(
           fields.object({

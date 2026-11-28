@@ -9,18 +9,22 @@ export default async function Actions() {
   const { intro, actions } = await getActions();
   return (
     <>
-      <Titre intro={intro}>Nos actions</Titre>
-      <div className="space-y-8">
-        {actions.map((a) => (
-          <section key={a.titre}>
-            <h2 className="text-2xl font-bold">{a.titre}</h2>
-            {paragraphes(a.texte).map((p, i) => (
-              <p key={i} className="mt-2">
-                {p}
-              </p>
-            ))}
-          </section>
-        ))}
+      <Titre surtitre="Ce qu'on fait" intro={intro}>
+        Nos actions
+      </Titre>
+      <div className="conteneur py-14">
+        <div className="grid gap-12">
+          {actions.map((a) => (
+            <section key={a.titre} className="grid gap-4 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-10 border-t-4 border-nuit pt-6">
+              <h2 className="affiche text-[2.2rem] sm:text-[2.6rem]">{a.titre}</h2>
+              <div className="lecture space-y-3 text-[1.05rem]">
+                {paragraphes(a.texte).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </>
   );

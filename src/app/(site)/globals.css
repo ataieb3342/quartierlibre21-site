@@ -1,57 +1,121 @@
 @import "tailwindcss";
 
 /*
- * Couleurs du site. Quand l'asso aura sa charte graphique,
- * c'est ici (et seulement ici) qu'il faut changer les couleurs.
- * Contrastes vérifiés AA (texte normal) sur fond clair.
+ * Direction artistique : l'affichage de quartier.
+ * Une seule famille, Archivo : condensée et très grasse pour les titres,
+ * en largeur normale pour le texte. Aplats francs, macaron « 21 » (Côte-d'Or).
+ *
+ * Toutes les couleurs sont ici. Quand l'asso aura une charte graphique,
+ * c'est le seul endroit à modifier. Contrastes vérifiés (WCAG AA minimum) :
+ *   blanc sur nuit 17:1 · nuit sur jaune 11,5:1 · blanc sur rouge 5,3:1
  */
 :root {
-  --fond: #fbfaf7;
-  --surface: #ffffff;
-  --texte: #1c1b19;
-  --texte-doux: #55524c;
-  --bordure: #e4e0d8;
-  --primaire: #1f4f8f; /* bleu — liens, boutons */
-  --primaire-fonce: #163b6c;
-  --accent: #c2410c; /* orange — mises en avant */
-  --accent-clair: #fff1e8;
+  --nuit: #15193a; /* bleu nuit : texte, bandeaux */
+  --nuit-clair: #b9bcd6; /* texte secondaire sur fond nuit */
+  --jaune: #ffcf2e; /* jaune affiche : mises en avant */
+  --rouge: #c8321f; /* rouge : appel aux jeunes, alertes */
+  --papier: #ffffff;
+  --papier-2: #f1f2f6;
+  --doux: #4b5068; /* texte secondaire sur fond clair */
+  --trait: #d9dbe5;
 }
 
 @theme inline {
-  --color-fond: var(--fond);
-  --color-surface: var(--surface);
-  --color-texte: var(--texte);
-  --color-texte-doux: var(--texte-doux);
-  --color-bordure: var(--bordure);
-  --color-primaire: var(--primaire);
-  --color-primaire-fonce: var(--primaire-fonce);
-  --color-accent: var(--accent);
-  --color-accent-clair: var(--accent-clair);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-nuit: var(--nuit);
+  --color-nuit-clair: var(--nuit-clair);
+  --color-jaune: var(--jaune);
+  --color-rouge: var(--rouge);
+  --color-papier: var(--papier);
+  --color-papier-2: var(--papier-2);
+  --color-doux: var(--doux);
+  --color-trait: var(--trait);
+  --font-sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo Variable", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
   font-size: 106.25%; /* 17px : plus lisible sur téléphone */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--fond);
-  color: var(--texte);
+  background: var(--papier);
+  color: var(--nuit);
   font-family: var(--font-sans);
   line-height: 1.6;
 }
 
 /* Liens « simples » uniquement : un lien qui a des classes Tailwind gère sa couleur lui-même. */
 a:not([class]) {
-  color: var(--primaire);
+  color: var(--nuit);
+  text-decoration-color: var(--rouge);
+  text-decoration-thickness: 2px;
 }
 
 a {
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
+/* Anneau de focus double : visible sur fond clair comme sur fond nuit. */
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--jaune);
   outline-offset: 2px;
-  border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--nuit);
+  border-radius: 2px;
+}
+
+/* Titres d'affiche : Archivo condensé, très gras, en capitales. */
+.affiche {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+  font-weight: 850;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.etiquette {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+}
+
+/* Mot surligné au marqueur jaune (syntaxe *mot* dans le CMS). */
+.surligne {
+  background: var(--jaune);
+  color: var(--nuit);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Trame de points façon impression offset, en fond des bandeaux. */
+.trame {
+  position: relative;
+  isolation: isolate;
+}
+.trame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--trame-couleur, rgb(255 207 46 / 0.32)) 1.3px, transparent 1.7px);
+  background-size: 11px 11px;
+  mask-image: linear-gradient(to left, black 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.lecture {
+  max-width: 40rem;
 }

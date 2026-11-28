@@ -23,37 +23,49 @@ export default async function Evenement({ params }: PageProps<"/evenements/[slug
 
   return (
     <article>
-      <p className="mb-4">
-        <Link href="/evenements">← Tous les événements</Link>
-      </p>
-      <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{e.titre}</h1>
-      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        <dt className="font-semibold">Date</dt>
-        <dd>
-          <time dateTime={e.date}>{formatDate(e.date)}</time>
-          {e.heure && `, ${e.heure}`}
-          {e.dateProvisoire && " (date à confirmer)"}
-        </dd>
-        {e.lieu && (
-          <>
-            <dt className="font-semibold">Lieu</dt>
-            <dd>{e.lieu}</dd>
-          </>
+      <div className="bg-nuit text-papier trame">
+        <div className="conteneur py-12 sm:py-16">
+          <Link href="/evenements" className="etiquette text-nuit-clair no-underline hover:text-jaune">
+            ← Tout l&apos;agenda
+          </Link>
+          <h1 className="affiche text-[3rem] sm:text-[4.5rem] mt-5">{e.titre}</h1>
+          {e.dateProvisoire && (
+            <p className="etiquette inline-block bg-rouge text-papier px-2 py-1 mt-5 -rotate-2">Date à confirmer</p>
+          )}
+        </div>
+      </div>
+
+      <div className="conteneur py-12 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-start">
+        <div className="lecture space-y-4 text-[1.05rem]">
+          {paragraphes(e.description || e.resume).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+        <aside className="bg-jaune border-4 border-nuit p-6 grid gap-4 md:sticky md:top-6">
+          <div>
+            <p className="etiquette">Quand</p>
+            <p className="affiche text-[1.8rem] mt-1">
+              <time dateTime={e.date}>{formatDate(e.date)}</time>
+            </p>
+            {e.heure && <p className="font-bold">{e.heure}</p>}
+          </div>
+          {e.lieu && (
+            <div>
+              <p className="etiquette">Où</p>
+              <p className="font-bold text-lg mt-1">{e.lieu}</p>
+            </div>
+          )}
+          <p className="text-sm">Entrée libre, ouvert à toutes et à tous.</p>
+        </aside>
+        {e.visuel && (
+          <Image
+            src={e.visuel}
+            alt={e.visuelAlt}
+            width={800}
+            height={1000}
+            className="w-full h-auto border-4 border-nuit md:col-span-2 md:max-w-md"
+          />
         )}
-      </dl>
-      {e.visuel && (
-        <Image
-          src={e.visuel}
-          alt={e.visuelAlt}
-          width={800}
-          height={1000}
-          className="mt-6 w-full h-auto rounded-lg border border-bordure"
-        />
-      )}
-      <div className="mt-6 space-y-4">
-        {paragraphes(e.description || e.resume).map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
       </div>
     </article>
   );

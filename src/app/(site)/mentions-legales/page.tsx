@@ -9,9 +9,10 @@ export default async function MentionsLegales() {
   return (
     <>
       <Titre>Mentions légales</Titre>
-      <div className="space-y-6">
+      <div className="conteneur py-14">
+        <div className="lecture space-y-8">
         <section>
-          <h2 className="text-xl font-bold">Éditeur du site</h2>
+          <h2 className="affiche text-[1.8rem] mb-2">Éditeur du site</h2>
           <p className="whitespace-pre-line">
             {infos.nom}, association loi 1901{infos.rna && ` (RNA ${infos.rna})`}
             {"\n"}
@@ -21,12 +22,12 @@ export default async function MentionsLegales() {
           {infos.email && <p>Contact : {infos.email}</p>}
         </section>
         <section>
-          <h2 className="text-xl font-bold">Hébergement</h2>
+          <h2 className="affiche text-[1.8rem] mb-2">Hébergement</h2>
           {/* À adapter si l'hébergeur change (cf. README). */}
           <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis.</p>
         </section>
         <section>
-          <h2 className="text-xl font-bold">Données personnelles</h2>
+          <h2 className="affiche text-[1.8rem] mb-2">Données personnelles</h2>
           <p>
             Ce site ne dépose aucun cookie et n&apos;utilise aucun outil de mesure d&apos;audience ni de suivi.
             Il ne contient pas de formulaire : si vous nous écrivez par mail, votre adresse et votre message ne
@@ -37,6 +38,7 @@ export default async function MentionsLegales() {
             {infos.email ? ` à ${infos.email}` : ""}.
           </p>
         </section>
+        </div>
       </div>
     </>
   );

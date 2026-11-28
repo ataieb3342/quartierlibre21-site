@@ -1,26 +1,38 @@
 import Link from "next/link";
 import type { getInfos } from "@/lib/content";
+import { Marque } from "./Marque";
 import { Reseaux } from "./Reseaux";
 
 type Infos = Awaited<ReturnType<typeof getInfos>>;
 
 export function Footer({ infos }: { infos: Infos }) {
   return (
-    <footer className="border-t border-bordure bg-surface text-sm text-texte-doux">
-      <div className="max-w-3xl mx-auto px-4 py-8 grid gap-4 sm:grid-cols-2">
+    <footer className="bg-nuit text-nuit-clair">
+      <div className="conteneur py-12 grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="space-y-3">
+          <Marque nom={infos.nom} clair />
+          <p className="max-w-xs">Éveil citoyen, entraide et accompagnement des jeunes, depuis Chenôve.</p>
+        </div>
         <div>
-          <p className="font-semibold text-texte">{infos.nom}</p>
+          <p className="etiquette text-jaune mb-2">Nous trouver</p>
           <p className="whitespace-pre-line">{infos.adresse}</p>
           {infos.email && (
-            <p>
-              <a href={`mailto:${infos.email}`}>{infos.email}</a>
+            <p className="mt-2">
+              <a href={`mailto:${infos.email}`} className="text-papier underline decoration-jaune decoration-2">
+                {infos.email}
+              </a>
             </p>
           )}
         </div>
-        <div className="sm:text-right space-y-2">
-          <Reseaux infos={infos} />
-          <p>
-            <Link href="/mentions-legales">Mentions légales</Link>
+        <div>
+          <p className="etiquette text-jaune mb-2">Nous suivre</p>
+          <Reseaux infos={infos} clair />
+          <p className="mt-6 text-sm">
+            <Link href="/mentions-legales" className="text-nuit-clair underline">
+              Mentions légales
+            </Link>
+            <br />
+            Site sans cookie ni traceur.
           </p>
         </div>
       </div>

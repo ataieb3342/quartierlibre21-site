@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { getInfos } from "@/lib/content";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,12 +21,12 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-jaune focus:text-nuit focus:px-4 focus:py-2 font-bold"
         >
           Aller au contenu
         </a>
         <Header nom={infos.nom} />
-        <main id="contenu" className="flex-1 w-full max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        <main id="contenu" className="flex-1 w-full">
           {children}
         </main>
         <Footer infos={infos} />

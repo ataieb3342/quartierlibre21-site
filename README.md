@@ -7,7 +7,7 @@ Site vitrine de l'association Quartier Libre 21 (Chenôve) : missions, accompagn
 
 ## Principes
 
-1. Tout appartient à l'asso : dépôt GitHub, compte Netlify et nom de domaine sont au nom de l'asso, pas d'un bénévole.
+1. Tout appartient à l'asso : dépôt GitHub, compte Netlify et nom de domaine sont au nom de l'asso, pas d'un bénévole. **Exception temporaire** : le dépôt est pour l'instant sur un compte personnel (voir « Où vit le dépôt »).
 2. N'importe quel·le dev doit pouvoir reprendre le site : stack standard, pas de base de données, tout le contenu est dans `content/`.
 3. Les accès (mots de passe, clés) sont dans le gestionnaire de mots de passe de l'asso, **jamais dans ce dépôt**.
 
@@ -17,7 +17,8 @@ Site vitrine de l'association Quartier Libre 21 (Chenôve) : missions, accompagn
 |---|---|
 | [Next.js](https://nextjs.org) 16 (App Router) | Le site. Toutes les pages sont pré-générées (statiques). |
 | [Keystatic](https://keystatic.com) | Interface d'édition sur `/keystatic`. Le contenu est stocké en fichiers YAML dans `content/`, et chaque modification devient un commit Git. |
-| Tailwind CSS 4 | Styles. Les couleurs sont dans `src/app/(site)/globals.css`. |
+| Tailwind CSS 4 | Styles. Les couleurs et la typographie sont dans `src/app/(site)/globals.css`. |
+| Archivo (via Fontsource) | Police unique, hébergée avec le site : aucun appel à Google Fonts. |
 | Netlify (offre gratuite) | Hébergement. Rebuild automatique à chaque commit. |
 
 Aucun cookie, aucun traceur, aucun formulaire : rien à déclarer côté RGPD au-delà des mentions légales.
@@ -55,9 +56,15 @@ Pour ajouter un champ éditable : le déclarer dans `keystatic.config.ts`, l'aff
 
 ## Mise en ligne (à faire une fois)
 
-### 1. Dépôt GitHub
+### 1. Où vit le dépôt
 
-Le dépôt doit être dans une **organisation GitHub au nom de l'asso** (gratuit), avec au moins 2 propriétaires.
+**Pour l'instant** : [`ataieb3342/quartierlibre21-site`](https://github.com/ataieb3342/quartierlibre21-site), sur le compte personnel du bénévole qui a monté le site. C'est un choix provisoire pour démarrer vite.
+
+**Cible** : une **organisation GitHub au nom de l'asso** (gratuite), avec au moins 2 propriétaires. Le transfert se fait **avant la mise en ligne**, ou au plus tard avant de brancher Netlify et Keystatic, pour ne pas avoir à tout reconfigurer :
+
+1. Créer l'organisation GitHub de l'asso, avec l'adresse mail de l'asso.
+2. Sur le dépôt : *Settings → General → Danger Zone → Transfer ownership*, vers l'organisation. L'historique, les issues et les accès sont conservés, et GitHub redirige l'ancienne adresse.
+3. Mettre à jour `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO` (Netlify et `.env.local`) et recréer la GitHub App Keystatic dans l'organisation si elle avait été créée sur le compte perso.
 
 ### 2. Netlify
 
@@ -67,7 +74,7 @@ Le dépôt doit être dans une **organisation GitHub au nom de l'asso** (gratuit
 
 ### 3. Activer l'édition en ligne (Keystatic en mode GitHub)
 
-1. En local, créer un `.env.local` avec `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=<organisation>/<dépôt>`.
+1. En local, créer un `.env.local` avec `NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO=<propriétaire>/quartierlibre21-site`.
 2. `npm run dev`, ouvrir http://localhost:3000/keystatic. Keystatic propose de créer une **GitHub App** : la créer **dans l'organisation de l'asso**.
 3. Keystatic écrit alors dans `.env.local` les variables `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` et `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
 4. Copier ces 5 variables dans Netlify (*Site configuration → Environment variables*) **et** dans le gestionnaire de mots de passe de l'asso. Ne jamais commiter `.env.local`.
@@ -88,7 +95,8 @@ Ces valeurs sont des brouillons. Elles se corrigent toutes dans `/keystatic` :
 - [ ] **Conférence de janvier** : date (actuellement provisoire au 30/01/2027), heure, thème, intervenant·e·s, visuel.
 - [ ] **Jeunes 16-30** : lien vers le dossier de ressources (Google Drive).
 - [ ] Faire relire et valider tous les textes par l'asso.
-- [ ] Charte graphique : changer les couleurs dans `src/app/(site)/globals.css` et ajouter un logo.
+- [ ] Charte graphique : si l'asso en a une, changer les couleurs dans `src/app/(site)/globals.css` et remplacer le logo provisoire (`src/components/Marque.tsx`).
+- [ ] Transférer le dépôt vers l'organisation GitHub de l'asso (voir « Où vit le dépôt »).
 - [ ] Mentions légales : vérifier l'adresse postale de l'hébergeur (Netlify) dans ses conditions d'utilisation, et la changer si l'hébergeur change.
 
 ## Dons et adhésions

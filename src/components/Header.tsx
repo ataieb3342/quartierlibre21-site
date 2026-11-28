@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { NavLinks } from "./NavLinks";
+import { Marque } from "./Marque";
+import { Menu } from "./Menu";
 
 export const liensNav = [
   { href: "/", label: "Accueil" },
@@ -11,14 +12,12 @@ export const liensNav = [
 
 export function Header({ nom }: { nom: string }) {
   return (
-    <header className="border-b border-bordure bg-surface">
-      <div className="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <Link href="/" className="font-bold text-lg text-texte no-underline">
-          {nom}
+    <header className="bg-papier border-b-4 border-nuit relative z-20">
+      <div className="conteneur flex items-center justify-between gap-6 py-3">
+        <Link href="/" className="no-underline" aria-label={`${nom}, accueil`}>
+          <Marque nom={nom} />
         </Link>
-        <nav aria-label="Navigation principale" className="w-full sm:w-auto">
-          <NavLinks liens={liensNav} />
-        </nav>
+        <Menu liens={liensNav} />
       </div>
     </header>
   );
