@@ -1,0 +1,16 @@
+intro: Tu as entre 16 et 30 ans et tu cherches un emploi, une formation ou ta voie ? On t'accompagne, gratuitement.
+accompagnements:
+  - Faire le point sur ton orientation
+  - Écrire ou améliorer ton CV
+  - Préparer un entretien (avec simulation)
+  - Trouver les bons interlocuteurs (France Travail, Mission Locale…)
+etapes:
+  - Contacte-nous par mail ou sur les réseaux, ou passe à la Maison associative.
+  - On fixe un premier rendez-vous pour faire le point ensemble.
+  - On construit ton accompagnement, à ton rythme, avec des ateliers collectifs ou individuels.
+lienRessources: null
+liensUtiles:
+  - nom: France Travail
+    url: https://www.francetravail.fr
+  - nom: Trouver sa Mission Locale
+    url: https://www.unml.info/les-missions-locales/annuaire/
