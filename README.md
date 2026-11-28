@@ -54,6 +54,16 @@ src/components/           ← composants partagés
 
 Pour ajouter un champ éditable : le déclarer dans `keystatic.config.ts`, l'afficher dans la page concernée, puis renseigner sa valeur (via `/keystatic` ou dans le YAML).
 
+## Aperçu en ligne (Render)
+
+Une version de travail tourne sur Render (offre gratuite, service web Node, région Francfort), déployée à chaque push sur `main` :
+
+- Build : `npm ci && npm run build` · Démarrage : `npm start`
+- Variable `NEXT_PUBLIC_APERCU=1` : bandeau « Version de travail » et exclusion des moteurs de recherche. **À retirer pour la vraie mise en ligne.**
+- Offre gratuite : le service s'endort après ~15 min sans visite, la première visite suivante prend ~1 min.
+- `/keystatic` y est désactivé tant que le mode GitHub n'est pas configuré (voir plus bas).
+- Le compte Render est **personnel** pour l'instant : à recréer au nom de l'asso (ou à remplacer par Netlify) au moment du transfert du dépôt.
+
 ## Mise en ligne (à faire une fois)
 
 ### 1. Où vit le dépôt
@@ -97,7 +107,8 @@ Ces valeurs sont des brouillons. Elles se corrigent toutes dans `/keystatic` :
 - [ ] Faire relire et valider tous les textes par l'asso.
 - [ ] Charte graphique : si l'asso en a une, changer les couleurs dans `src/app/(site)/globals.css` et remplacer le logo provisoire (`src/components/Marque.tsx`).
 - [ ] Transférer le dépôt vers l'organisation GitHub de l'asso (voir « Où vit le dépôt »).
-- [ ] Mentions légales : vérifier l'adresse postale de l'hébergeur (Netlify) dans ses conditions d'utilisation, et la changer si l'hébergeur change.
+- [ ] Mentions légales : vérifier l'adresse postale de l'hébergeur dans *Infos de l'asso* (champ « Hébergeur »), et la changer si l'hébergeur change.
+- [ ] Retirer `NEXT_PUBLIC_APERCU` des variables d'environnement.
 
 ## Dons et adhésions
 

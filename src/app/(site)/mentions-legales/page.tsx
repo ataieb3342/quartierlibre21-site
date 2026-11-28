@@ -23,8 +23,7 @@ export default async function MentionsLegales() {
         </section>
         <section>
           <h2 className="affiche text-[1.8rem] mb-2">Hébergement</h2>
-          {/* À adapter si l'hébergeur change (cf. README). */}
-          <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis.</p>
+          <p className="whitespace-pre-line">{infos.hebergeur}</p>
         </section>
         <section>
           <h2 className="affiche text-[1.8rem] mb-2">Données personnelles</h2>

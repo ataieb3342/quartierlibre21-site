@@ -40,6 +40,11 @@ export default config({
           label: "Responsable de la publication (mentions légales)",
           description: "En général le ou la président·e de l'asso.",
         }),
+        hebergeur: fields.text({
+          label: "Hébergeur du site (mentions légales)",
+          description: "Nom et adresse de l'hébergeur. À changer si le site change d'hébergeur.",
+          multiline: true,
+        }),
         rna: fields.text({
           label: "Numéro RNA (W…)",
           description: "Visible sur le récépissé de déclaration en préfecture.",
